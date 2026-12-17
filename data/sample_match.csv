@@ -8,3 +8,7 @@ match_id,set_number,rotation,player_number,action,grade
 2026-12-12_vs_Lund,1,3,9,Pass,1
 2026-12-12_vs_Lund,1,3,12,Attack,In_Play
 2026-12-12_vs_Lund,1,3,4,Attack,Kill
+test,2,4,8,Serve,Error
+Match julavslutning ,1,4,29,Serve,Ace
+Match julavslutning ,1,4,29,Serve,Ace
+Match julavslutning ,1,4,29,Serve,Error
