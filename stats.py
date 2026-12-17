@@ -85,6 +85,28 @@ def calculate_serve_stats(df):
 
     return pd.DataFrame(results)
 
+def calculate_rotation_stats(df):
+    rotations = sorted(df["rotation"].unique())
+    results = []
+
+    for rot in rotations:
+        rot_df = df[df["rotation"] == rot]
+
+        kills = len(rot_df[(rot_df["action"] == "Attack") & (rot_df["grade"] == "Kill")])
+        aces = len(rot_df[(rot_df["action"] == "Serve") & (rot_df["grade"] == "Ace")])
+        errors = len(rot_df[rot_df["grade"] == "Error"])
+
+        points_won = kills + aces
+
+        results.append({
+            "Rotation": f"R{rot}",
+            "Points Won (K+A)": points_won,
+            "Errors": errors,
+            "Net": points_won - errors,
+        })
+
+    return pd.DataFrame(results)
+
 
 if __name__ == "__main__":
     sample_df = pd.read_csv("data/sample_match.csv")
@@ -94,3 +116,5 @@ if __name__ == "__main__":
     print(calculate_pass_rating(sample_df))
     print("\n--- Serve Stats ---")
     print(calculate_serve_stats(sample_df))
+    print("\n--- Rotation Stats ---")
+    print(calculate_rotation_stats(sample_df))

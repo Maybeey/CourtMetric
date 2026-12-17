@@ -51,7 +51,6 @@ with tab_dashboard:
 with tab_logger:
     st.subheader("Log a Live Rally Event")
 
-    # Moving Action outside the form lets the Grade dropdown update immediately
     action = st.selectbox("Action", options=["Attack", "Pass", "Serve"])
 
     if action == "Attack":
@@ -89,11 +88,10 @@ with tab_logger:
             save_data(df)
             st.success(f"Logged: #{player_number} — {action} ({grade})")
 
-    # Undo button to remove the most recent entry
     if st.button("↩️ Undo Last Entry"):
         df = load_data()
         if len(df) > 0:
-            df = df.iloc[:-1]  # Drop the very last row
+            df = df.iloc[:-1]  
             save_data(df)
             st.warning("Removed the last logged event.")
         else:
