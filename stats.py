@@ -46,7 +46,9 @@ def calculate_pass_rating(df):
         if total_passes == 0:
             avg_pass = 0.0
         else:
-            avg_pass = pd.to_numeric(player_passes["grade"]).mean() 
+            avg_pass = pd.to_numeric(player_passes["grade"], errors="coerce").mean()
+
+        if pd.isna(avg_pass): avg_pass = 0.0
 
         results.append({
             "Player": player,
@@ -56,6 +58,32 @@ def calculate_pass_rating(df):
         
     return pd.DataFrame(results)
 
+def calculate_serve_stats(df):
+    serves = df[df["action"] == "Serve"]
+    players = df["player_number"].unique()
+    results = []
+
+    for player in players:
+        player_serves = serves[serves["player_number"] == player]
+
+        total_serves = len(player_serves)
+        errors = len(player_serves[player_serves["grade"] == "Error"])
+        aces = len(player_serves[player_serves["grade"] == "Ace"])
+
+        if total_serves == 0:
+            serv_eff = 0.0
+        else:
+            serv_eff = (aces - errors) / total_serves
+
+        results.append({
+            "Player": player,
+            "Aces": aces,
+            "Errors": errors,
+            "Total Serves": total_serves,
+            "Serve Eff": round(serv_eff, 3)
+        })
+
+    return pd.DataFrame(results)
 
 
 if __name__ == "__main__":
@@ -64,3 +92,5 @@ if __name__ == "__main__":
     print(calculate_hitting_percentage(sample_df))
     print("\n--- Pass Rating ---")
     print(calculate_pass_rating(sample_df))
+    print("\n--- Serve Stats ---")
+    print(calculate_serve_stats(sample_df))
