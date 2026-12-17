@@ -30,7 +30,37 @@ def calculate_hitting_percentage(df):
         
     return pd.DataFrame(results)
 
+def calculate_pass_rating(df):
+
+    passes = df[df["action"] == "Pass"]
+
+    players = df["player_number"].unique()
+
+    results = []
+
+    for player in players:
+        player_passes = passes[passes["player_number"] == player]
+        total_passes = len(player_passes)
+
+
+        if total_passes == 0:
+            avg_pass = 0.0
+        else:
+            avg_pass = pd.to_numeric(player_passes["grade"]).mean() 
+
+        results.append({
+            "Player": player,
+            "Total Passes": total_passes,
+            "Avg Pass Rating": round(avg_pass, 2)
+        })
+        
+    return pd.DataFrame(results)
+
+
+
 if __name__ == "__main__":
     sample_df = pd.read_csv("data/sample_match.csv")
-    summary = calculate_hitting_percentage(sample_df)
-    print(summary) 
+    print("--- Hitting % ---")
+    print(calculate_hitting_percentage(sample_df))
+    print("\n--- Pass Rating ---")
+    print(calculate_pass_rating(sample_df))
